@@ -1,7 +1,7 @@
 /* =====================================================================
    main.js — Utilidades del sitio del Perito
-   - Seguro para AdSense (no bloquea render; usar <script defer>)
-   - Año del footer, WhatsApp en contacto, banner de cookies
+   - Seguro para AdSense (usar <script defer>)
+   - Año del footer, WhatsApp en contacto, banner de cookies, hamburguesa
    ===================================================================== */
 (() => {
   'use strict';
@@ -13,23 +13,23 @@
   };
   setYear();
 
-  /* ---------- Formulario → WhatsApp (si existe en la página) ---------- */
+  /* ---------- Formulario → WhatsApp ---------- */
   const form = document.getElementById('contactForm');
   if (form) {
     const waBtn = document.getElementById('whatsappLink');
-    const RAW_NUMBER = '573143877670'; // +57 + número, solo dígitos
+    const RAW_NUMBER = '573143877670'; // número en formato internacional
 
     // Validador simple de email
     const isEmail = s => /^\S+@\S+\.\S+$/.test(String(s || '').trim());
 
-    // Construye el enlace WA con los datos del formulario
+    // Construye el enlace WA con datos del formulario
     const buildHref = () => {
       const fd = new FormData(form);
-      const nombre   = (fd.get('nombre')   || '').toString().trim();
-      const correo   = (fd.get('correo')   || '').toString().trim();
-      const telefono = (fd.get('telefono') || '').toString().trim();
-      const servicio = (fd.get('servicio') || '').toString().trim() || 'General';
-      const mensaje  = (fd.get('mensaje')  || '').toString().trim();
+      const nombre   = (fd.get('nombre')   || '').trim();
+      const correo   = (fd.get('correo')   || '').trim();
+      const telefono = (fd.get('telefono') || '').trim();
+      const servicio = (fd.get('servicio') || '').trim() || 'General';
+      const mensaje  = (fd.get('mensaje')  || '').trim();
 
       const texto = encodeURIComponent(
         `Hola, soy ${nombre}. Correo: ${correo}. Tel: ${telefono}. ` +
@@ -46,7 +46,7 @@
       return Boolean(nombre && isEmail(correo) && mensaje);
     };
 
-    // Debounce liviano para no recalcular en cada tecla
+    // Debounce simple
     let t;
     const debounce = (fn, ms = 150) => (...args) => {
       clearTimeout(t);
@@ -66,47 +66,79 @@
 
     form.addEventListener('input', debounce(updateWA));
     form.addEventListener('change', updateWA);
-    updateWA(); // estado inicial
+    updateWA(); // inicial
 
-    // Envío → abrir WhatsApp (con fallback si bloquean popups)
+    // Envío → abrir WhatsApp
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!readyToSend()) {
         alert('Por favor completa nombre, correo válido y mensaje.');
         return;
       }
-      if (waBtn && waBtn.href) {
+      if (waBtn?.href) {
         const win = window.open(waBtn.href, '_blank', 'noopener,noreferrer');
-        if (!win) window.location.href = waBtn.href;
-      } else {
-        alert('No se pudo generar el mensaje de WhatsApp.');
+        if (!win) window.location.href = waBtn.href; // fallback
       }
     });
   }
 
-  /* ---------- Aviso de cookies (simple, respetuoso con AdSense) ---------- */
+  /* ---------- Aviso de cookies ---------- */
   const cookieBanner = document.getElementById('cookieBanner');
   const acceptCookies = document.getElementById('acceptCookies');
 
   if (cookieBanner && acceptCookies) {
-    // Mostrar solo si no se aceptó antes
     if (!localStorage.getItem('cookiesAccepted')) {
       cookieBanner.style.display = 'flex';
       cookieBanner.setAttribute('role', 'dialog');
       cookieBanner.setAttribute('aria-live', 'polite');
     }
 
-    // Aceptar
     acceptCookies.addEventListener('click', () => {
       localStorage.setItem('cookiesAccepted', 'yes');
       cookieBanner.style.display = 'none';
     });
 
-    // Cerrar con Escape (accesibilidad)
+    // Escape cierra el banner
     document.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape' && cookieBanner.style.display !== 'none') {
         cookieBanner.style.display = 'none';
       }
     });
+  }
+
+  /* ---------- Menú hamburguesa ---------- */
+  const menuBtn = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  if (menuBtn && mainNav) {
+    const toggleMenu = (force) => {
+      const open = typeof force === 'boolean' ? force : !mainNav.classList.contains('open');
+      mainNav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+
+    menuBtn.addEventListener('click', () => toggleMenu());
+
+    // Cierra al hacer clic en enlace
+    mainNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => toggleMenu(false));
+    });
+
+    // Cierra al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      if (!mainNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        toggleMenu(false);
+      }
+    });
+
+    // Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleMenu(false);
+    });
+
+    // Sincroniza con escritorio
+    const mq = window.matchMedia('(min-width: 769px)');
+    const sync = () => toggleMenu(false);
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
   }
 })();

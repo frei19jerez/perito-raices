@@ -11,6 +11,7 @@
   <meta name="author" content="Ciro Alfonso Báez Basto">
   <meta name="copyright" content="© 2025 Ciro Alfonso Báez Basto. Todos los derechos reservados.">
   <meta name="keywords" content="perito profesional, avalúos, bienes inmuebles, bienes muebles, maquinaria, equipo, Floridablanca, Bucaramanga, Santander, Colombia">
+  <link rel="canonical" href="https://perito-raices.netlify.app/">
 
   <!-- Indexación y tema -->
   <meta name="robots" content="index,follow">
@@ -32,12 +33,22 @@
 </head>
 
 <body>
+  <!-- HEADER -->
   <header class="topbar">
     <div class="container flex between center-v">
-      <a class="brand" href="index.html">
-        💼 <span>Perito Profesional</span>
-      </a>
-      <nav class="nav" aria-label="Principal">
+      <a class="brand" href="index.html">💼 <span>Perito Profesional</span></a>
+
+      <!-- Botón hamburguesa -->
+      <!-- Botón hamburguesa -->
+<button class="hamburger" id="menuToggle"
+        aria-expanded="false" aria-controls="mainNav"
+        aria-label="Abrir menú">
+  <span></span><span></span><span></span>
+</button>
+
+
+      <!-- Menú -->
+      <nav id="mainNav" class="nav" aria-label="Principal" data-collapsible>
         <a class="active" href="index.html" aria-current="page">Inicio</a>
         <a href="servicios.html">Servicios</a>
         <a href="casos.html">Casos</a>
@@ -46,6 +57,7 @@
     </div>
   </header>
 
+  <!-- HERO -->
   <section class="hero">
     <div class="container grid-2">
       <div>
@@ -56,18 +68,20 @@
           <a class="link" href="servicios.html">Ver servicios</a>
         </div>
       </div>
-     <div class="video-wrap">
-  <iframe
-    src="https://www.youtube.com/embed/ABC123xyz"
-    title="Video de avalúos profesionales"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen
-  ></iframe>
-</div>
-
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/ABC123xyz?rel=0"
+          title="Video de avalúos profesionales"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
     </div>
   </section>
 
+  <!-- SERVICIOS -->
   <section class="container">
     <h2>Lo que hago</h2>
     <div class="cards">
@@ -86,6 +100,7 @@
     </div>
   </section>
 
+  <!-- CTA -->
   <section class="cta-bar">
     <div class="container flex between center-v">
       <p><strong>¿Necesita un avalúo?</strong> Entrego informes claros y soportados.</p>
@@ -93,53 +108,55 @@
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer class="footer">
-  <div class="container grid-3">
-    <div>
-      <h3>Ciro Alfonso Báez Basto</h3>
-      <p class="muted">Perito Avalador Profesional · Registro Nº 1303</p>
+    <div class="container grid-3">
+      <div>
+        <h3>Ciro Alfonso Báez Basto</h3>
+        <p class="muted">Perito Avalador Profesional · Registro Nº 1303</p>
+      </div>
+      <nav class="foot-nav">
+        <a href="servicios.html">Servicios</a>
+        <a href="casos.html">Casos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="terminos.html">Términos</a>
+      </nav>
+      <div>© <span id="year"></span> Perito Profesional</div>
     </div>
-    <nav class="foot-nav">
-      <a href="servicios.html">Servicios</a>
-      <a href="casos.html">Casos</a>
-      <a href="contacto.html">Contacto</a>
-      <a href="privacidad.html">Privacidad</a>
-      <a href="terminos.html">Términos</a>
-    </nav>
-    <div>© <span id="year"></span> Perito Profesional</div>
-  </div>
-</footer>
+  </footer>
 
-
+  <!-- SCHEMA -->
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "https://perito-raices.netlify.app/#org",
-  "name": "Ciro Alfonso Báez Basto - Perito Avalador",
-  "description": "Avalúos de bienes muebles e inmuebles: urbanos, rurales, maquinaria y equipo. Informes técnicos con metodologías aceptadas.",
-  "url": "https://perito-raices.netlify.app",
-  "image": "https://perito-raices.netlify.app/imagen/perito.png",
-  "logo": "https://perito-raices.netlify.app/imagen/perito.png",
-  "telephone": "+573143877670",
-  "email": "mailto:baezciro@gmail.com",
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Carrera 33 Nº 119/19 Oficina 202 B, Niza",
-    "addressLocality": "Floridablanca",
-    "addressRegion": "Santander",
-    "addressCountry": "CO"
-  },
-  "areaServed": [
-    { "@type": "AdministrativeArea", "name": "Santander, Colombia" },
-    { "@type": "City", "name": "Floridablanca" },
-    { "@type": "City", "name": "Bucaramanga" }
-  ],
-  "sameAs": []
-}
-</script>
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://perito-raices.netlify.app/#org",
+    "name": "Ciro Alfonso Báez Basto - Perito Avalador",
+    "description": "Avalúos de bienes muebles e inmuebles: urbanos, rurales, maquinaria y equipo. Informes técnicos con metodologías aceptadas.",
+    "url": "https://perito-raices.netlify.app",
+    "image": "https://perito-raices.netlify.app/imagen/perito.png",
+    "logo": "https://perito-raices.netlify.app/imagen/perito.png",
+    "telephone": "+573143877670",
+    "email": "mailto:baezciro@gmail.com",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carrera 33 Nº 119/19 Oficina 202 B, Niza",
+      "addressLocality": "Floridablanca",
+      "addressRegion": "Santander",
+      "addressCountry": "CO"
+    },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Santander, Colombia" },
+      { "@type": "City", "name": "Floridablanca" },
+      { "@type": "City", "name": "Bucaramanga" }
+    ],
+    "sameAs": []
+  }
+  </script>
 
+  <!-- JS -->
   <script src="js/main.js" defer></script>
 </body>
 </html>
