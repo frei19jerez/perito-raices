@@ -3,67 +3,100 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contacto | Perito</title>
-  <meta name="description" content="Solicita una cotización o agenda una llamada con un perito profesional.">
+  <title>Contacto | Perito Profesional</title>
+  <meta name="description" content="Contacto para solicitar avalúos e informes periciales.">
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container flex between center-v">
-      <a class="brand" href="index.html">⚖️ <span>Perito Profesional</span></a>
-      <nav class="nav">
-        <a href="index.html">Inicio</a>
-        <a href="servicios.html">Servicios</a>
-        <a href="casos.html">Casos</a>
-        <a class="active btn" href="contacto.html">Contacto</a>
-      </nav>
-    </div>
-  </header>
+<header class="topbar">
+  <div class="container flex between center-v">
+    <a class="brand" href="index.html">💼 <span>Perito Profesional</span></a>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="casos.html">Casos</a>
+      <a class="active btn" href="contacto.html" aria-current="page">Contacto</a>
+    </nav>
+  </div>
+</header>
 
-  <main class="container">
-    <h1>Contáctanos</h1>
-    <form id="contactForm" class="form">
-      <div class="grid-2">
-        <label>Nombre
-          <input type="text" name="nombre" required placeholder="Tu nombre" />
-        </label>
-        <label>Correo
-          <input type="email" name="correo" required placeholder="tu@email.com" />
-        </label>
-        <label>Teléfono
-          <input type="tel" name="telefono" inputmode="tel" placeholder="+57 ..." />
-        </label>
-        <label>Servicio de interés
-          <select name="servicio" required>
-            <option value="">Selecciona…</option>
-            <option>Avalúo</option>
-            <option>Forense</option>
-            <option>Accidentología</option>
-            <option>Otro</option>
-          </select>
-        </label>
-      </div>
-      <label>Descripción del caso
-        <textarea name="mensaje" rows="6" required placeholder="Describe brevemente tu caso…"></textarea>
+<main class="container">
+  <h1>Hablemos de su avalúo</h1>
+
+  <section class="card" style="margin:16px 0">
+    <h2 style="margin-bottom:6px">Ciro Alfonso Báez Basto</h2>
+    <p class="muted" style="margin:0 0 8px">Perito Avalador Profesional · Registro Nacional Nº 1303</p>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px">
+      <li><strong>Dirección:</strong> Carrera 33 Nº 119/19 · Oficina 202 B · Niza – Floridablanca</li>
+      <li><strong>Celular:</strong> <a class="link" href="https://wa.me/573143877670" target="_blank" rel="noopener">+57 314 387 7670</a></li>
+      <li><strong>Email:</strong> <a class="link" href="mailto:baezciro@gmail.com">baezciro@gmail.com</a></li>
+    </ul>
+  </section>
+
+  <form id="contactForm" class="form" novalidate>
+    <div class="grid-2">
+      <label for="nombre">Nombre
+        <input id="nombre" name="nombre" type="text" required placeholder="Su nombre" autocomplete="name" />
       </label>
-      <label class="check">
-        <input type="checkbox" required /> Acepto la Política de Privacidad
+      <label for="correo">Correo
+        <input id="correo" name="correo" type="email" required placeholder="su@email.com" autocomplete="email" inputmode="email" />
       </label>
-      <div class="flex gap">
-        <button class="btn" type="submit">Enviar</button>
-        <a class="btn ghost" id="whatsappLink" href="#" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </form>
-
-    <div class="map" style="margin-top:18px">
-      <iframe title="Ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d0!2d-74!3d4!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2s!5e0!3m2!1ses!2sCO!4v000000000"></iframe>
+      <label for="telefono">WhatsApp
+        <input id="telefono" name="telefono" type="tel" placeholder="+57 3xx xxx xxxx" inputmode="tel" autocomplete="tel" />
+      </label>
+      <label for="servicio">Servicio de interés
+        <select id="servicio" name="servicio" required>
+          <option value="">Seleccione…</option>
+          <option>Avalúo inmueble urbano</option>
+          <option>Avalúo inmueble rural</option>
+          <option>Avalúo maquinaria/equipo</option>
+          <option>Peritaje técnico</option>
+          <option>Otro</option>
+        </select>
+      </label>
     </div>
-  </main>
+    <label for="mensaje">Mensaje
+      <textarea id="mensaje" name="mensaje" rows="6" required placeholder="Describa brevemente su solicitud…"></textarea>
+    </label>
 
-  <footer class="footer">
-    <div class="container">© <span id="year"></span> Perito Profesional</div>
-  </footer>
-  <script src="js/main.js"></script>
+    <label class="check">
+      <input id="acepto" type="checkbox" required />
+      Acepto la <a class="link" href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>
+    </label>
+
+    <div class="flex gap" style="margin-top:6px">
+      <button class="btn" type="submit">Enviar</button>
+      <a class="btn ghost" id="whatsappLink" href="#" target="_blank" rel="noopener"
+         aria-disabled="true" title="Complete el formulario para enviar por WhatsApp">WhatsApp</a>
+    </div>
+  </form>
+</main>
+
+<footer class="footer">
+  <div class="container grid-3">
+    <div>
+      <h3>Ciro Alfonso Báez Basto</h3>
+      <p class="muted">Perito Avalador Profesional · Registro Nº 1303</p>
+    </div>
+    <nav class="foot-nav">
+      <a href="servicios.html">Servicios</a>
+      <a href="casos.html">Casos</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="terminos.html">Términos</a>
+    </nav>
+    <div>© <span id="year"></span> Perito Profesional</div>
+  </div>
+</footer>
+
+
+<div id="cookieBanner" class="cookie-banner" style="display:none">
+  <p>Este sitio usa cookies para mejorar la experiencia.
+    <a class="link" href="privacidad.html">Saber más</a>
+  </p>
+  <button id="acceptCookies" class="btn">Aceptar</button>
+</div>
+
+<script src="js/main.js" defer></script>
 </body>
 </html>
