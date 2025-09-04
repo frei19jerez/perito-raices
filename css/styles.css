@@ -306,3 +306,35 @@ h3 { font-size: clamp(17px, 2.9vw, 20px); }
     transform: translateY(-6px) rotate(-45deg);
   }
 }
+
+
+/* --- NAV RESPONSIVO --- */
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+}
+
+/* En móvil, ocultar menú */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+  .nav {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 60px; /* altura del header */
+    right: 0;
+    width: 200px;
+    padding: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .nav.open {
+    display: flex;
+  }
+}
