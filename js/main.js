@@ -19,10 +19,8 @@
     const waBtn = document.getElementById('whatsappLink');
     const RAW_NUMBER = '573143877670'; // número en formato internacional
 
-    // Validador simple de email
     const isEmail = s => /^\S+@\S+\.\S+$/.test(String(s || '').trim());
 
-    // Construye el enlace WA con datos del formulario
     const buildHref = () => {
       const fd = new FormData(form);
       const nombre   = (fd.get('nombre')   || '').trim();
@@ -38,7 +36,6 @@
       return `https://wa.me/${RAW_NUMBER}?text=${texto}`;
     };
 
-    // ¿Formulario listo para enviar?
     const readyToSend = () => {
       const nombre  = (form.nombre?.value || '').trim();
       const correo  = (form.correo?.value || '').trim();
@@ -46,14 +43,12 @@
       return Boolean(nombre && isEmail(correo) && mensaje);
     };
 
-    // Debounce simple
     let t;
     const debounce = (fn, ms = 150) => (...args) => {
       clearTimeout(t);
       t = setTimeout(() => fn.apply(null, args), ms);
     };
 
-    // Actualiza href y estado del botón
     const updateWA = () => {
       if (!waBtn) return;
       waBtn.href = buildHref();
@@ -66,9 +61,8 @@
 
     form.addEventListener('input', debounce(updateWA));
     form.addEventListener('change', updateWA);
-    updateWA(); // inicial
+    updateWA();
 
-    // Envío → abrir WhatsApp
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!readyToSend()) {
@@ -77,7 +71,7 @@
       }
       if (waBtn?.href) {
         const win = window.open(waBtn.href, '_blank', 'noopener,noreferrer');
-        if (!win) window.location.href = waBtn.href; // fallback
+        if (!win) window.location.href = waBtn.href;
       }
     });
   }
@@ -98,7 +92,6 @@
       cookieBanner.style.display = 'none';
     });
 
-    // Escape cierra el banner
     document.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape' && cookieBanner.style.display !== 'none') {
         cookieBanner.style.display = 'none';
@@ -112,34 +105,36 @@
 
   if (menuBtn && mainNav) {
     const toggleMenu = (force) => {
-      const open = typeof force === 'boolean' ? force : !mainNav.classList.contains('open');
-      mainNav.classList.toggle('open', open);
-      menuBtn.setAttribute('aria-expanded', String(open));
+      const isOpen = typeof force === 'boolean' ? force : !mainNav.classList.contains('open');
+      mainNav.classList.toggle('open', isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
     };
 
-    menuBtn.addEventListener('click', () => toggleMenu());
-
-    // Cierra al hacer clic en enlace
-    mainNav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => toggleMenu(false));
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation(); // evita cierre inmediato
+      toggleMenu();
     });
 
-    // Cierra al hacer clic fuera
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => toggleMenu(false));
+    });
+
     document.addEventListener('click', (e) => {
       if (!mainNav.contains(e.target) && !menuBtn.contains(e.target)) {
         toggleMenu(false);
       }
     });
 
-    // Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') toggleMenu(false);
     });
 
-    // Sincroniza con escritorio
     const mq = window.matchMedia('(min-width: 769px)');
-    const sync = () => toggleMenu(false);
-    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+    const syncMenu = () => toggleMenu(false);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', syncMenu);
+    } else {
+      mq.addListener(syncMenu);
+    }
   }
 })();
-

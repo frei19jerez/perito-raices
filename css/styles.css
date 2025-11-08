@@ -309,32 +309,64 @@ h3 { font-size: clamp(17px, 2.9vw, 20px); }
 
 
 /* --- NAV RESPONSIVO --- */
+/* ----- Estilos del botón hamburguesa ----- */
 .hamburger {
-  display: none;
   font-size: 1.8rem;
   background: none;
   border: none;
   cursor: pointer;
+  display: none; /* oculto en desktop */
   color: #333;
+  z-index: 1001;
 }
 
-/* En móvil, ocultar menú */
+.hamburger:focus {
+  outline: 2px solid #0077cc;
+  outline-offset: 4px;
+}
+
+/* ----- Menú principal ----- */
+.nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav a {
+  text-decoration: none;
+  padding: 8px 12px;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: #0077cc;
+}
+
+/* ----- Versión móvil ----- */
 @media (max-width: 768px) {
   .hamburger {
     display: block;
   }
+
   .nav {
-    display: none;
-    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%; /* oculto fuera de pantalla */
+    width: 250px;
+    height: 100vh;
     background: #fff;
-    position: absolute;
-    top: 60px; /* altura del header */
-    right: 0;
-    width: 200px;
-    padding: 1rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: -2px 0 6px rgba(0,0,0,0.2);
+    flex-direction: column;
+    padding: 4rem 1rem;
+    gap: 1.5rem;
+    transition: right 0.4s ease-in-out; /* animación */
+    z-index: 1000;
   }
+
   .nav.open {
-    display: flex;
+    right: 0; /* entra con slide */
+  }
+
+  .nav a {
+    font-size: 1.2rem;
   }
 }
